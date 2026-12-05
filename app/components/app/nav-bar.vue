@@ -1,10 +1,16 @@
 <script lang="ts" setup>
 import { motion } from 'motion-v';
-import { ref, useTags } from '#imports';
+import { computed, ref, useTags } from '#imports';
 import { Popover } from 'reka-ui/namespaced';
+import { useRoute } from 'vue-router';
 
 const { i18nTag } = useTags();
+const router = useRoute();
 
+const route = useRoute();
+
+const isTagActive = computed(() => route.path.startsWith('/tag/'));
+const inPostPage = computed(() => router.path.includes('post'));
 const show = ref(false);
 let timer: string | number | NodeJS.Timeout | null | undefined = null;
 
@@ -27,42 +33,55 @@ const onMouseLeave = () => {
 </script>
 
 <template>
-  <motion.nav
-    class="
-      min-w-24 max-w-sm w-fit rounded-full px-3 py-2 text-ink bg-primary/10 font-sans gap-5
-      border border-solid border-primary/20 sticky top-10 left-1/2 -translate-x-1/2 flex items-center justify-center
-    ">
-    <nuxt-link>
-      首页
-    </nuxt-link>
-    <Popover.Root :open="show">
-      <Popover.Trigger as-child @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
-        <button class="border-none bg-transparnt">分类</button>
-      </Popover.Trigger>
-      <Popover.Portal>
-        <Popover.Content
-          class="
-            text-ink bg-primary/5 min-w-[var(--reka-popover-trigger-width)] flex justify-center px-3 py-2
-            rounded-md border border-primary/20 backdrop-blur-md
-          "
-          :side-offset="16"
-          @mouseenter="onMouseEnter"
-          @mouseleave="onMouseLeave"
-        >
-          <ul>
-            <li>
-              <nuxt-link
-                v-for="[id, name] of Object.entries(i18nTag)"
-                :key="id" class="cursor-pointer block w-full text-ink/60 font-bold transition duration-200 ease-in-out hover:text-ink"
-                :to="`/tag/${id}`"
-                active-class="text-ink!"
-              >
-                {{ name }}
-              </nuxt-link>
-            </li>
-          </ul>
-        </Popover.Content>
-      </Popover.Portal>
-    </Popover.Root>
-  </motion.nav>
+  <motion.div class="w-full sticky top-10 flex items-center">
+    <motion.div class="max-w-2xl min-w-[200px] w-full flex mx-auto items-center data-[in-post-page=true]:justify-center" :data-in-post-page="inPostPage">
+      <motion.div
+        v-if="inPostPage"
+        class="ml-0 w-10 h-8 rounded-full bg-primary/10 font-sans border border-solid border-primary/20 flex items-center justify-center text-ink"
+        :initial="{ scale: 0 }"
+        :animate="{ scale: 1 }" 
+        @click="$router.back()"
+      >
+        <div class="i-material-symbols:arrow-back-ios-new size-4" />
+      </motion.div>
+      <motion.nav
+        layout
+        :data-in-post-page="inPostPage"
+        class="
+          w-fit rounded-full px-3 py-2 text-ink bg-primary/10 font-sans gap-5
+          border border-solid border-primary/20 flex items-center justify-center shrink-0 grow-0
+          mx-auto data-[in-post-page=true]:ml-[calc(50%_-_95px)]
+        "
+      >
+        <nuxt-link to="/" class="text-ink/60" active-class="text-ink!">
+          首页
+        </nuxt-link>
+        <Popover.Root :open="show" class="group">
+          <Popover.Trigger as-child @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
+            <button class="border-none bg-transparent transition-colors" :class="isTagActive ? 'text-ink' : 'text-ink/60'">
+              分类
+            </button>
+          </Popover.Trigger>
+          <Popover.Portal>
+            <Popover.Content
+              class="
+                text-ink bg-primary/5 min-w-[var(--reka-popover-trigger-width)] flex justify-center px-3 py-2
+                rounded-md border border-primary/20 backdrop-blur-md
+              " :side-offset="16" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
+              <ul>
+                <li>
+                  <nuxt-link
+                    v-for="[id, name] of Object.entries(i18nTag)" :key="id"
+                    class="cursor-pointer block w-full text-ink/60 font-bold transition duration-200 ease-in-out hover:text-ink"
+                    :to="`/tag/${id}`" active-class="text-ink!">
+                    {{ name }}
+                  </nuxt-link>
+                </li>
+              </ul>
+            </Popover.Content>
+          </Popover.Portal>
+        </Popover.Root>
+      </motion.nav>
+    </motion.div>
+  </motion.div>
 </template>

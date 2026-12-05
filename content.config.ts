@@ -4,7 +4,14 @@ export default defineContentConfig({
   collections: {
     post: defineCollection({
       type: 'page',
-      source: 'post/**/*.*.md',
+      source: '**/*.md',
+      schema: z.object({
+        key: z.string(),
+        tags: z.array(z.string()),
+        lang: z.array(z.string()),
+        createdAt: z.string(),
+        inList: z.boolean(),
+      })
     }),
     tags: defineCollection({
       type: 'data',
@@ -17,5 +24,16 @@ export default defineContentConfig({
         })
         .array(),
     }),
+    index: defineCollection({
+      type: 'data',
+      source: 'index.yaml',
+      schema: z.object({
+        post: z.object({
+          id: z.string(),
+          tags: z.string().array(),
+          lang: z.string().array()
+        }).array()
+      })
+    })
   },
 });

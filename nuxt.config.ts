@@ -26,5 +26,14 @@ export default defineNuxtConfig({
       shortCode: 'en'
     }],
     strategy: 'no_prefix'
+  },
+  content:{
+    build:{
+      markdown:{
+        highlight:{
+          theme: 'github-dark',
+        }
+      }
+    }
   }
 });
