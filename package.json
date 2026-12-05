@@ -22,7 +22,10 @@
     "better-sqlite3": "^13.2.0",
     "motion-v": "^2.13.0",
     "nuxt": "npm:nuxt-nightly@5x",
+    "rehype-katex": "^7.0.1",
     "reka-ui": "^2.12.0",
+    "remark-math": "^6.0.0",
+    "unist-util-visit": "^5.2.0",
     "unocss": "^66.13.0",
     "vue": "^3.5.43",
     "vue-router": "^5.3.1"

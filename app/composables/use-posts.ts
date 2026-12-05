@@ -11,7 +11,7 @@ export type Post = {
   title: string;
   lang: string[];
   path: string;
-  createdAt: string;
+  date: string;
 }
 
 export const usePosts = (
@@ -40,13 +40,14 @@ export const usePosts = (
     }
     handler.all()
       .then((postItems) => {
+        console.log(postItems)
         posts.value.push(
           ...postItems.map((item) => {
             return {
-              id: item.key,
+              id: item.key || item.id,
               title: item.title,
               lang: item.lang,
-              createdAt: item.createdAt,
+              date: item.date,
               path: item.path
             };
           })

@@ -1,4 +1,4 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
+import ref from './app/markdown-plugin/ref.ts';
 export default defineNuxtConfig({
   modules: ['@nuxt/content', '@unocss/nuxt', '@nuxtjs/i18n', '@vueuse/nuxt/module', '@nuxt/eslint', '@nuxt/fonts'],
   compatibilityDate: '2025-07-15',
@@ -32,8 +32,17 @@ export default defineNuxtConfig({
       markdown:{
         highlight:{
           theme: 'github-dark',
-        }
+        },
+        remarkPlugins: {
+          'remark-math': {},
+          remarkRef: {
+            instance: ref
+          },
+        },
+        rehypePlugins: {
+          'rehype-katex': {},
+        },
       }
-    }
+    },
   }
 });

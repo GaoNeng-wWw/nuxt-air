@@ -9,8 +9,15 @@ export default defineContentConfig({
         key: z.string(),
         tags: z.array(z.string()),
         lang: z.array(z.string()),
-        createdAt: z.string(),
+        date: z.string(),
         inList: z.boolean(),
+        references: z.array(
+          z.object({
+            id: z.string(),
+            title: z.string(),
+            doi: z.string(),
+          }),
+        ),
       })
     }),
     tags: defineCollection({

@@ -7,7 +7,7 @@ useColorMode();
 </script>
 
 <template>
-  <div class="w-full h-full flex flex-1 flex-col bg-page px-3">
+  <div class="w-full min-h-full h-auto flex flex-1 flex-col bg-page px-3">
     <app-nav-bar />
     <div class="w-full h-full pt-16">
       <div class="max-w-2xl w-full mx-auto">

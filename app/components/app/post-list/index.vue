@@ -22,17 +22,23 @@ const i18nLabel: Record<string, string> = {
   <div class="w-full">
     <TransitionGroup
       enter-active-class="transition duration-300 ease-in-out"
-      leave-active-class="transition duration-300 ease-in-out" enter-from-class="transform-translate-y-4 opacity-0"
+      leave-active-class="transition duration-300 ease-in-out"
+      enter-from-class="transform-translate-y-4 opacity-0"
       enter-to-class="transform-translate-y-0 opacity-100">
-      <nuxt-link v-for="post, idx in posts" :key="post.id" class="block" :to="post.path">
-        <div
+      <nuxt-link
+        v-for="post, idx in posts"
+        :key="post.path"
+        class="block"
+        :to="post.path"
         :style="{
-          '--delay': `${(idx % 20) * 50}ms`,
+          '--delay': `${((idx % 20)) * 50}ms`,
           transitionDelay: `var(--delay)`
-        }" class="text-lg text-ink flex justify-between">
+        }"
+        >
+        <div class="text-lg text-ink flex justify-between">
           <div>
             <span class="font-sans">{{ post.title }}</span>
-            <div class="text-xs text-muted">{{ post.createdAt }}</div>
+            <div class="text-xs text-muted">{{ post.date }}</div>
           </div>
           <div class="w-fit flex gap-2 text-sm">
             <div v-for="lang in post.lang" :key="lang" class="text-muted">

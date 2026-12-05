@@ -18,7 +18,7 @@ const {data} = await useAsyncData(route.path, () => {
       v-if="data"
       :value="data.body"
       :data="data"
-      class="prose dark:prose-invert"
+      class="max-w-full! prose prose-headings:no-underline prose-a:no-underline dark:prose-invert"
     />
   </div>
 </template>

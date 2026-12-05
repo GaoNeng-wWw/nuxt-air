@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { motion } from 'motion-v';
-import { computed, ref, useTags } from '#imports';
+import { computed, ref, useI18n, useTags } from '#imports';
 import { Popover } from 'reka-ui/namespaced';
 import { useRoute } from 'vue-router';
 
@@ -8,6 +8,8 @@ const { i18nTag } = useTags();
 const router = useRoute();
 
 const route = useRoute();
+
+const { t } = useI18n({ useScope: 'locale' });
 
 const isTagActive = computed(() => route.path.startsWith('/tag/'));
 const inPostPage = computed(() => router.path.includes('post'));
@@ -37,7 +39,7 @@ const onMouseLeave = () => {
     <motion.div class="max-w-2xl min-w-[200px] w-full flex mx-auto items-center data-[in-post-page=true]:justify-center" :data-in-post-page="inPostPage">
       <motion.div
         v-if="inPostPage"
-        class="ml-0 w-10 h-8 rounded-full bg-primary/10 font-sans border border-solid border-primary/20 flex items-center justify-center text-ink"
+        class="ml-0 w-10 h-8 rounded-full bg-primary/10 font-sans border border-solid border-primary/20 flex items-center justify-center text-ink backdrop-blur-md"
         :initial="{ scale: 0 }"
         :animate="{ scale: 1 }" 
         @click="$router.back()"
@@ -50,16 +52,16 @@ const onMouseLeave = () => {
         class="
           w-fit rounded-full px-3 py-2 text-ink bg-primary/10 font-sans gap-5
           border border-solid border-primary/20 flex items-center justify-center shrink-0 grow-0
-          mx-auto data-[in-post-page=true]:ml-[calc(50%_-_95px)]
+          mx-auto data-[in-post-page=true]:ml-[calc(50%_-_95px)] backdrop-blur-md
         "
       >
         <nuxt-link to="/" class="text-ink/60" active-class="text-ink!">
-          首页
+          {{ t('home') }}
         </nuxt-link>
         <Popover.Root :open="show" class="group">
           <Popover.Trigger as-child @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
             <button class="border-none bg-transparent transition-colors" :class="isTagActive ? 'text-ink' : 'text-ink/60'">
-              分类
+              {{ t('category') }}
             </button>
           </Popover.Trigger>
           <Popover.Portal>
@@ -85,3 +87,12 @@ const onMouseLeave = () => {
     </motion.div>
   </motion.div>
 </template>
+
+<i18n lang="yaml">
+en:
+  home: Home
+  category: Category
+zh:
+  home: 首页
+  category: 分类
+</i18n>
