@@ -11,6 +11,7 @@ export default defineContentConfig({
         lang: z.array(z.string()),
         date: z.string(),
         inList: z.boolean(),
+        image: z.string(),
         references: z.array(
           z.object({
             id: z.string(),

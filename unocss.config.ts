@@ -14,7 +14,7 @@ export default defineConfig({
       muted: 'var(--muted)'
     },
     'font':{
-      sans: '\'Noto Sans SC\', \'Noto Sans SC Variable\''
+      sans: '\'Noto Sans SC\''
     }
   },
 });

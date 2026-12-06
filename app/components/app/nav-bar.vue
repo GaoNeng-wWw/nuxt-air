@@ -88,11 +88,15 @@ const onMouseLeave = () => {
   </motion.div>
 </template>
 
-<i18n lang="yaml">
-en:
-  home: Home
-  category: Category
-zh:
-  home: 首页
-  category: 分类
+<i18n lang="json">
+{
+  "en": {
+    "home": "Home",
+    "category": "Category"
+  },
+  "zh": {
+    "home": "首页",
+    "category": "分类"
+  }
+}
 </i18n>

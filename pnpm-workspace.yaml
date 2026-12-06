@@ -1,2 +1,18 @@
 allowBuilds:
   esbuild: true
+  vue-demi: false
+permissions:
+  '@nuxtjs/robots':
+    skills: false
+  '@nuxtjs/sitemap':
+    skills: false
+  '@unhead/vue':
+    skills: false
+  nuxt-og-image:
+    skills: false
+  nuxt-schema-org:
+    skills: false
+  nuxt-seo-utils:
+    skills: false
+  nuxt-site-config:
+    skills: false

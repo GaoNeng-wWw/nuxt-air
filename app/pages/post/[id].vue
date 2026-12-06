@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { useAsyncData } from '#app';
-import { queryCollection } from '#imports';
+import { defineArticle, defineOgImage, queryCollection, useSeoMeta } from '#imports';
 import { useRoute } from 'vue-router';
 
 const route = useRoute();
@@ -10,6 +10,27 @@ const {data} = await useAsyncData(route.path, () => {
     .first();
 });
 
+useSeoMeta({
+  title: () => data.value?.title,
+  description: () => data.value?.description,
+  ogType: 'article',
+  ogTitle: () => data.value?.title,
+  ogDescription: () => data.value?.description,
+  ogImage: () => data.value?.image,
+  articlePublishedTime: () => data.value?.date,
+});
+
+defineArticle({
+  headline: ()=>data.value?.title,
+  description: ()=>data.value?.description,
+  datePublished: ()=>data.value?.date,
+});
+
+defineOgImage('Post.takumi', {
+  title: ()=>data.value?.title ?? '',
+  desc: ()=>data.value?.description ?? '',
+  image: ()=>data.value?.image
+});
 </script>
 
 <template>

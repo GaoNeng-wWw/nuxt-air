@@ -1,20 +1,25 @@
 import ref from './app/markdown-plugin/ref.ts';
 export default defineNuxtConfig({
-  modules: ['@nuxt/content', '@unocss/nuxt', '@nuxtjs/i18n', '@vueuse/nuxt/module', '@nuxt/eslint', '@nuxt/fonts'],
+  modules: ['@nuxt/content', '@unocss/nuxt', '@nuxtjs/i18n', '@vueuse/nuxt/module', '@nuxt/eslint', '@nuxt/fonts', '@nuxtjs/robots', '@nuxtjs/sitemap', 'nuxt-schema-org', 'nuxt-seo-utils', 'nuxt-site-config', 'nuxt-og-image'],
   compatibilityDate: '2025-07-15',
-  devtools: { enabled: false },
-  css: ['~/assets/reset.css', '~/assets/token.css', '@fontsource/noto-sans-sc', '@fontsource-variable/noto-sans-sc'],
+  devtools: { enabled: true },
+  css: ['~/assets/reset.css', '~/assets/token.css'],
   imports: {
     autoImport: false,
   },
   fonts: {
     families: [
-      { name: 'Noto Sans SC Variable', provider: 'fontsource', global: true },
-      { name: 'Noto Sans SC', provider: 'fontsource', global: true }
+      {
+        name: 'Noto Sans SC',
+        provider: 'fontsource',
+        weights: [400, 500, 700],
+        subsets: ['latin', 'chinese-simplified'],
+        global: true,
+      }
     ]
   },
-  i18n:{
-    locales:[{
+  i18n: {
+    locales: [{
       code: 'zh-CN',
       language: 'zh-CN',
       name: '简',
@@ -27,10 +32,10 @@ export default defineNuxtConfig({
     }],
     strategy: 'no_prefix'
   },
-  content:{
-    build:{
-      markdown:{
-        highlight:{
+  content: {
+    build: {
+      markdown: {
+        highlight: {
           theme: 'github-dark',
         },
         remarkPlugins: {
@@ -44,5 +49,14 @@ export default defineNuxtConfig({
         },
       }
     },
-  }
+  },
+  vite: {
+    ssr: {
+      external: ['yaml'],
+    },
+  },
+  site: {
+    url: process.env.SITE,
+    name: process.env.SITE_NAME ?? 'NUXT-AIR',
+  },
 });
