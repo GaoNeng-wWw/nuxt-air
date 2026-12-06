@@ -35,7 +35,7 @@ const onMouseLeave = () => {
 </script>
 
 <template>
-  <motion.div class="w-full sticky top-10 flex items-center">
+  <motion.div class="w-full sticky top-10 flex items-center z-300">
     <motion.div class="max-w-2xl min-w-[200px] w-full flex mx-auto items-center data-[in-post-page=true]:justify-center" :data-in-post-page="inPostPage">
       <motion.div
         v-if="inPostPage"

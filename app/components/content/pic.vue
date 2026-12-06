@@ -18,6 +18,7 @@ const showDialog = ref(false);
       :src="src"
       :style="{
         opacity: showDialog ? 0 : 1,
+        zIndex: 300,
       }"
       :transition="{
         type: 'spring',
@@ -33,7 +34,7 @@ const showDialog = ref(false);
       {{ title }}
     </p>
     <animate-presence>
-      <motion.div v-if="showDialog" class="fixed w-full h-full inset-0 flex items-center justify-center z-100 px-4">
+      <motion.div v-if="showDialog" class="fixed w-full h-full inset-0 flex items-center justify-center z-300 px-4">
         <motion.img
           v-if="showDialog"
           :layout-id="`img-${src}`"
