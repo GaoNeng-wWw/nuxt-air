@@ -3,7 +3,6 @@ import { useColorMode } from '#imports';
 import AppNavBar from '@/components/app/nav-bar.vue';
 
 useColorMode();
-
 </script>
 
 <template>

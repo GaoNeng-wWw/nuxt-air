@@ -40,7 +40,6 @@ export const usePosts = (
     }
     handler.all()
       .then((postItems) => {
-        console.log(postItems)
         posts.value.push(
           ...postItems.map((item) => {
             return {

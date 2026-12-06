@@ -1,9 +1,17 @@
 import ref from './app/markdown-plugin/ref.ts';
+import SiteSchema from './app/config/site-schema.ts';
+import Site from './app/config/site.ts';
+
 export default defineNuxtConfig({
   modules: ['@nuxt/content', '@unocss/nuxt', '@nuxtjs/i18n', '@vueuse/nuxt/module', '@nuxt/eslint', '@nuxt/fonts', '@nuxtjs/robots', '@nuxtjs/sitemap', 'nuxt-schema-org', 'nuxt-seo-utils', 'nuxt-site-config', 'nuxt-og-image'],
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   css: ['~/assets/reset.css', '~/assets/token.css'],
+  app:{
+    head:{
+      titleTemplate: '%s'
+    }
+  },
   imports: {
     autoImport: false,
   },
@@ -55,8 +63,6 @@ export default defineNuxtConfig({
       external: ['yaml'],
     },
   },
-  site: {
-    url: process.env.SITE,
-    name: process.env.SITE_NAME ?? 'NUXT-AIR',
-  },
+  schemaOrg: SiteSchema,
+  site: Site.site
 });
