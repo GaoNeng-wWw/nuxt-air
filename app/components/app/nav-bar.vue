@@ -36,10 +36,13 @@ const onMouseLeave = () => {
 
 <template>
   <motion.div class="w-full sticky top-10 flex items-center z-300">
-    <motion.div class="max-w-2xl min-w-[200px] w-full flex mx-auto items-center data-[in-post-page=true]:justify-center" :data-in-post-page="inPostPage">
+    <motion.div class="relative max-w-2xl min-w-[200px] w-full flex mx-auto items-center data-[in-post-page=true]:justify-center" :data-in-post-page="inPostPage">
       <motion.div
         v-if="inPostPage"
-        class="ml-0 w-10 h-8 rounded-full bg-primary/10 font-sans border border-solid border-primary/20 flex items-center justify-center text-ink backdrop-blur-md"
+        class="
+          ml-0 w-10 h-8 rounded-full bg-primary/10 font-sans border border-solid border-primary/20 flex items-center justify-center text-ink backdrop-blur-md
+          absolute left-0
+        "
         :initial="{ scale: 0 }"
         :animate="{ scale: 1 }" 
         @click="$router.back()"
@@ -52,7 +55,7 @@ const onMouseLeave = () => {
         class="
           w-fit rounded-full px-3 py-2 text-ink bg-primary/10 font-sans gap-5
           border border-solid border-primary/20 flex items-center justify-center shrink-0 grow-0
-          mx-auto data-[in-post-page=true]:ml-[calc(50%_-_95px)] backdrop-blur-md
+          mx-auto backdrop-blur-md
         "
       >
         <nuxt-link to="/" class="text-ink/60" active-class="text-ink!">

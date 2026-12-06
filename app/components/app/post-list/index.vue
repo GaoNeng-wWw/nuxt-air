@@ -47,6 +47,7 @@ const i18nLabel: Record<string, string> = {
           </div>
         </div>
       </nuxt-link>
+
     </TransitionGroup>
     <div v-if="!done" v-element-visibility="() => next()" />
   </div>
