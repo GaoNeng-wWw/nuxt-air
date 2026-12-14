@@ -14,3 +14,6 @@ body {
 #__nuxt {
   width: 100%;
 }
+.katex-html {
+  display: none;
+}
